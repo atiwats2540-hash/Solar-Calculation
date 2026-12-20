@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องมือคำนวณความคุ้มค่า Solar Cell 3kW vs 5kW สำหรับบ้านพักอาศัย</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        solar: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        skybrand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Smooth transitions for bars and accordions */
+        .progress-bar-fill {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-skybrand-700 via-skybrand-600 to-skybrand-500 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-solar-400 text-slate-900 p-3 rounded-2xl shadow-lg shrink-0">
+                        <!-- Sun / Solar SVG Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">เครื่องมือคำนวณความคุ้มค่า Solar Cell</h1>
+                        <p class="text-skybrand-100 text-sm sm:text-base">เปรียบเทียบขนาด 3kW vs 5kW สำหรับบ้านพักอาศัย (อิงการใช้ไฟช่วงกลางวัน 09:00 - 16:00 น.)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 self-start md:self-auto">
+                    <button onclick="resetToDefault()" class="bg-white/15 hover:bg-white/25 text-white text-sm font-medium px-4 py-2 rounded-xl border border-white/20 transition flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        รีเซ็ตค่าเริ่มต้น
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Inputs (7 cols on lg) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- 1. Air Conditioner Section -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-skybrand-50 px-5 py-4 border-b border-skybrand-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-skybrand-500 text-white p-1.5 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 class="text-lg font-semibold text-slate-800">1. เครื่องปรับอากาศ (Air Conditioner)</h2>
+                                <p class="text-xs text-slate-500">เลือก BTU และชนิด Inverter/Fix Speed ระบบคำนวณวัตต์ให้ทันที (แก้เองได้)</p>
+                            </div>
+                        </div>
+                        <button onclick="addAC()" class="bg-skybrand-600 hover:bg-skybrand-700 text-white text-sm font-medium px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            เพิ่มแอร์
+                        </button>
+                    </div>
+
+                    <div id="ac-list" class="p-4 sm:p-5 space-y-4">
+                        <!-- AC rows injected by JS -->
+                    </div>
+                    <div id="ac-empty" class="hidden p-8 text-center text-slate-400 text-sm">
+                        ยังไม่มีเครื่องปรับอากาศ กดปุ่ม "+ เพิ่มแอร์" ด้านบนเพื่อเริ่มต้น
+                    </div>
+                </section>
+
+                <!-- 2. Other Appliances Section -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-solar-50 px-5 py-4 border-b border-solar-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-solar-500 text-white p-1.5 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 class="text-lg font-semibold text-slate-800">2. เครื่องใช้ไฟฟ้าอื่นๆ ช่วงกลางวัน</h2>
+                                <p class="text-xs text-slate-500">กดปุ่ม Quick Add ด้านล่างเพื่อเพิ่มเร็วๆ หรือเพิ่มเองตามต้องการ</p>
+                            </div>
+                        </div>
+                        <button onclick="addCustomAppliance()" class="bg-solar-500 hover:bg-solar-600 text-white text-sm font-medium px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            เพิ่มเอง
+                        </button>
+                    </div>
+
+                    <!-- Quick Add Buttons -->
+                    <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 bg-slate-50/50">
+                        <p class="text-xs font-medium text-slate-500 mb-2">เพิ่มด่วน — เครื่องใช้ไฟฟ้าทั่วไป:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="quickAdd('ตู้เย็น', 150, 7)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + ตู้เย็น (150W)
+                            </button>
+                            <button onclick="quickAdd('ทีวี', 120, 4)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + ทีวี (120W)
+                            </button>
+                            <button onclick="quickAdd('พัดลม', 50, 6)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + พัดลม (50W)
+                            </button>
+                            <button onclick="quickAdd('คอมพิวเตอร์/โน้ตบุ๊ก', 150, 6)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + คอม/โน้ตบุ๊ก (150W)
+                            </button>
+                            <button onclick="quickAdd('ปั๊มน้ำ', 250, 1)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + ปั๊มน้ำ (250W)
+                            </button>
+                            <button onclick="quickAdd('เครื่องซักผ้า', 500, 1.5)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + เครื่องซักผ้า (500W)
+                            </button>
+                            <button onclick="quickAdd('เครื่องทำน้ำอุ่น 3,500W', 3500, 0.25)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + น้ำอุ่น 3,500W
+                            </button>
+                            <button onclick="quickAdd('เครื่องทำน้ำอุ่น 4,500W', 4500, 0.25)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + น้ำอุ่น 4,500W
+                            </button>
+                            <button onclick="quickAdd('เครื่องทำน้ำอุ่น 6,000W', 6000, 0.25)" class="text-xs bg-white hover:bg-solar-50 hover:border-solar-400 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + น้ำอุ่น 6,000W
+                            </button>
+                            <button onclick="quickAdd('ชาร์จรถ EV', 7000, 2)" class="text-xs bg-white hover:bg-skybrand-50 hover:border-skybrand-400 border border-slate-200 text-skybrand-700 font-medium px-3 py-1.5 rounded-lg transition shadow-sm">
+                                + ชาร์จรถ EV (7,000W)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="appliance-list" class="p-4 sm:p-5 space-y-3">
+                        <!-- Appliance rows injected by JS -->
+                    </div>
+                    <div id="appliance-empty" class="hidden p-8 text-center text-slate-400 text-sm">
+                        ยังไม่มีเครื่องใช้ไฟฟ้าอื่นๆ กดปุ่ม Quick Add หรือ "+ เพิ่มเอง" ได้เลยครับ
+                    </div>
+                </section>
+
+                <!-- 3. Advanced Settings Accordion -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <button onclick="toggleSettings()" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-slate-100 text-slate-600 p-1.5 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 class="text-base font-semibold text-slate-800">3. การตั้งค่าเพิ่มเติม (ค่า Ft / แดด / หน่วยไฟกลางคืน)</h2>
+                                <p class="text-xs text-slate-500">ปรับค่า Ft และข้อมูลการใช้ไฟให้ตรงกับบิล กฟน. ของคุณ</p>
+                            </div>
+                        </div>
+                        <svg id="settings-chevron" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div id="settings-body" class="hidden border-t border-slate-100 p-5 bg-slate-50/50">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">ค่า Ft (บาท/หน่วย)</label>
+                                <input type="number" id="cfg-ft" value="0.1671" step="0.01" min="-1" max="5" oninput="calculate()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-skybrand-500 focus:border-skybrand-500 outline-none">
+                                <p class="text-[11px] text-slate-400 mt-1">ปรับเปลี่ยนทุก 4 เดือน</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">ชั่วโมงแดดจัดเฉลี่ย/วัน</label>
+                                <input type="number" id="cfg-sunhours" value="4.2" step="0.1" min="1" max="8" oninput="calculate()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-skybrand-500 focus:border-skybrand-500 outline-none">
+                                <p class="text-[11px] text-slate-400 mt-1">ค่าเฉลี่ยไทย ~4.0 - 4.5 ชม.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">หน่วยไฟกลางคืน/เดือน (ถ้ามี)</label>
+                                <input type="number" id="cfg-night-kwh" value="0" step="10" min="0" oninput="calculate()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-skybrand-500 focus:border-skybrand-500 outline-none">
+                                <p class="text-[11px] text-slate-400 mt-1">เพื่อคำนวณบิลขั้นบันไดให้แม่นยำ</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- MEA Baseline Bill Comparison Card -->
+                <div class="bg-slate-800 text-white rounded-2xl shadow-md p-4 sm:p-5 flex items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs text-slate-300 font-medium">ค่าไฟปกติ กฟน. (กรณีไม่มี Solar Cell)</div>
+                        <div id="baseline-tier-label" class="text-[11px] text-skybrand-300 mt-0.5">ประเภท 1.2 (เกิน 150 หน่วย/เดือน) รวม Ft + VAT 7%</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="text-2xl font-bold text-white"><span id="res-base-bill">0</span> <span class="text-sm font-normal text-slate-300">บ./เดือน</span></div>
+                        <div id="res-base-units" class="text-[11px] text-slate-400">รวม 0 หน่วย/เดือน</div>
+                    </div>
+                </div>
+
+                <!-- 3kW vs 5kW Comparison Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- 3kW Card -->
+                    <div id="card-3k" class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 p-4 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-skybrand-700">ติด Solar 3kW</h3>
+                                <p class="text-xs text-slate-400">เทียบเรท กฟน. (รวม Ft+VAT)</p>
+                            </div>
+                            <span id="tag-3k" class="hidden text-[11px] font-bold bg-skybrand-100 text-skybrand-700 px-2.5 py-1 rounded-full">แนะนำ</span>
+                        </div>
+                        
+                        <div class="space-y-2.5 text-sm flex-1">
+                            <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                <span class="text-slate-500 text-xs">ผลิตได้/วัน</span>
+                                <span id="res-3k-gen" class="font-semibold text-slate-800">12.6 kWh</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                <span class="text-slate-500 text-xs">ใช้จริงจากโซลาร์</span>
+                                <span id="res-3k-used" class="font-semibold text-skybrand-600">0.0 kWh</span>
+                            </div>
+                            <div class="pb-2 border-b border-slate-100">
+                                <div class="flex justify-between items-center text-xs mb-1">
+                                    <span class="text-slate-500">ความคุ้มค่าการใช้ไฟ</span>
+                                    <span id="res-3k-eff" class="font-bold text-skybrand-700">0%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="bar-3k-eff" class="progress-bar-fill h-full bg-skybrand-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500 text-xs">ค่าไฟที่เหลือต้องจ่าย</span>
+                                <span id="res-3k-newbill" class="font-semibold text-slate-700">0 บ./ด.</span>
+                            </div>
+                            <div id="res-3k-note" class="hidden text-[10px] text-amber-700 text-right -mt-1.5"></div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500 text-xs">ประหยัดได้/วัน</span>
+                                <span id="res-3k-saveday" class="font-semibold text-emerald-600">0 บ.</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500 text-xs">ประหยัดได้/ปี</span>
+                                <span id="res-3k-saveyear" class="font-semibold text-emerald-600">0 บ.</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 bg-emerald-50 -mx-4 -mb-4 px-4 py-3 rounded-b-2xl flex justify-between items-center">
+                            <span class="text-xs font-medium text-emerald-800">ลดค่าไฟ/เดือน</span>
+                            <span id="res-3k-savemonth" class="text-base font-bold text-emerald-600">0 บ.</span>
+                        </div>
+                    </div>
+
+                    <!-- 5kW Card -->
+                    <div id="card-5k" class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 p-4 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-solar-600">ติด Solar 5kW</h3>
+                                <p class="text-xs text-slate-400">เทียบเรท กฟน. (รวม Ft+VAT)</p>
+                            </div>
+                            <span id="tag-5k" class="hidden text-[11px] font-bold bg-solar-100 text-solar-600 px-2.5 py-1 rounded-full">แนะนำ</span>
+                        </div>
+                        
+                        <div class="space-y-2.5 text-sm flex-1">
+                            <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                <span class="text-slate-500 text-xs">ผลิตได้/วัน</span>
+                                <span id="res-5k-gen" class="font-semibold text-slate-800">21.0 kWh</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                <span class="text-slate-500 text-xs">ใช้จริงจากโซลาร์</span>
+                                <span id="res-5k-used" class="font-semibold text-solar-600">0.0 kWh</span>
+                            </div>
+                            <div class="pb-2 border-b border-slate-100">
+                                <div class="flex justify-between items-center text-xs mb-1">
+                                    <span class="text-slate-500">ความคุ้มค่าการใช้ไฟ</span>
+                                    <span id="res-5k-eff" class="font-bold text-solar-600">0%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="bar-5k-eff" class="progress-bar-fill h-full bg-solar-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500 text-xs">ค่าไฟที่เหลือต้องจ่าย</span>
+                                <span id="res-5k-newbill" class="font-semibold text-slate-700">0 บ./ด.</span>
+                            </div>
+                            <div id="res-5k-note" class="hidden text-[10px] text-amber-700 text-right -mt-1.5"></div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500 text-xs">ประหยัดได้/วัน</span>
+                                <span id="res-5k-saveday" class="font-semibold text-emerald-600">0 บ.</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500 text-xs">ประหยัดได้/ปี</span>
+                                <span id="res-5k-saveyear" class="font-semibold text-emerald-600">0 บ.</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 bg-emerald-50 -mx-4 -mb-4 px-4 py-3 rounded-b-2xl flex justify-between items-center">
+                            <span class="text-xs font-medium text-emerald-800">ลดค่าไฟ/เดือน</span>
+                            <span id="res-5k-savemonth" class="text-base font-bold text-emerald-600">0 บ.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disclaimer note -->
+                <div class="bg-slate-100/80 rounded-xl p-3.5 text-[11px] text-slate-500 leading-relaxed border border-slate-200">
+                    <strong>หมายเหตุ:</strong> อิงอัตราค่าไฟฟ้าประเภทที่ 1 บ้านอยู่อาศัย (มีผล ก.ย. 2569) ของ <strong>การไฟฟ้านครหลวง (กฟน.)</strong> รวมค่าบริการรายเดือน ค่า Ft และภาษีมูลค่าเพิ่ม 7% เพื่อเปรียบเทียบผลต่างค่าไฟกรณีมี/ไม่มี Solar Cell แบบ On-Grid (ไม่คิดรวมราคาติดตั้ง)
+                </div>
+
+                        <!-- Recommendation Badge -->
+                        <div id="rec-badge" class="rounded-2xl p-4 mb-4 border flex items-start gap-3 transition-colors duration-300">
+                            <div id="rec-icon" class="p-2 rounded-xl shrink-0"></div>
+                            <div>
+                                <div id="rec-title" class="text-lg font-bold leading-snug">กำลังคำนวณ...</div>
+                                <p id="rec-desc" class="text-sm mt-1 opacity-90"></p>
+                            </div>
+                        </div>
+
+                        <!-- Water Heater / High Load Peak Warning -->
+                        <div id="peak-warning" class="hidden rounded-xl p-3.5 mb-5 border border-amber-300 bg-amber-50 text-amber-900 flex items-start gap-2.5 text-xs leading-relaxed">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <div id="peak-warning-text"></div>
+                        </div>
+
+                        <!-- Key Metrics Grid -->
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                                <div class="text-xs text-slate-500">กำลังไฟรวมเปิดพร้อมกัน</div>
+                                <div class="flex items-baseline gap-1 mt-1">
+                                    <span id="stat-peak-w" class="text-2xl font-bold text-slate-800">0</span>
+                                    <span class="text-xs font-medium text-slate-500">W</span>
+                                </div>
+                                <div id="stat-peak-kw" class="text-xs font-medium text-skybrand-600 mt-0.5">0.00 kW</div>
+                            </div>
+                            <div class="bg-solar-50 rounded-xl p-3.5 border border-solar-100">
+                                <div class="text-xs text-amber-800/80">หน่วยไฟกลางวันรวม</div>
+                                <div class="flex items-baseline gap-1 mt-1">
+                                    <span id="stat-kwh-day" class="text-2xl font-bold text-amber-700">0.0</span>
+                                    <span class="text-xs font-medium text-amber-700/80">หน่วย/วัน</span>
+                                </div>
+                                <div id="stat-kwh-month" class="text-xs font-medium text-amber-600 mt-0.5">~0 หน่วย/เดือน</div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Load Breakdown Table -->
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden mb-5 shadow-sm">
+                            <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                                <h3 class="text-xs font-bold text-slate-700">สรุปที่มาของวัตต์และหน่วยไฟ (แยกตามรายการ)</h3>
+                                <span id="breakdown-count" class="text-[11px] font-medium text-slate-500">0 รายการ</span>
+                            </div>
+                            <div id="breakdown-list" class="divide-y divide-slate-100 text-xs max-h-60 overflow-y-auto">
+                                <!-- Injected by JS -->
+                            </div>
+                            <div class="bg-slate-50/80 px-4 py-2.5 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-800">
+                                <span>รวมทั้งหมด</span>
+                                <div class="text-right">
+                                    <span id="breakdown-total-w" class="text-skybrand-700">0 W</span>
+                                    <span class="text-slate-300 mx-1.5">|</span>
+                                    <span id="breakdown-total-kwh" class="text-amber-700">0.00 kWh/วัน</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Peak Load Comparison Bar -->
+                        <div class="mb-2">
+                            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+                                <span>เทียบกำลังไฟเปิดพร้อมกัน (Peak Load)</span>
+                                <span id="bar-label-peak" class="text-skybrand-600 font-semibold">0.00 kW</span>
+                            </div>
+                            <div class="relative w-full h-5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                <!-- 3kW marker (at 50% of 6kW scale) -->
+                                <div class="absolute top-0 bottom-0 left-[50%] w-0.5 bg-skybrand-600 z-10" title="3kW"></div>
+                                <!-- 5kW marker (at 83.33% of 6kW scale) -->
+                                <div class="absolute top-0 bottom-0 left-[83.33%] w-0.5 bg-solar-600 z-10" title="5kW"></div>
+                                <!-- Fill bar -->
+                                <div id="peak-progress-bar" class="progress-bar-fill h-full rounded-full bg-skybrand-500" style="width: 0%;"></div>
+                            </div>
+                            <div class="relative flex justify-between text-[11px] text-slate-400 mt-1 h-4">
+                                <span>0 kW</span>
+                                <span class="absolute left-[50%] -translate-x-1/2 font-semibold text-skybrand-600">3kW</span>
+                                <span class="absolute left-[83.33%] -translate-x-1/2 font-semibold text-solar-600">5kW</span>
+                                <span>6kW+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disclaimer note -->
+                <div class="bg-slate-100/80 rounded-xl p-3.5 text-[11px] text-slate-500 leading-relaxed border border-slate-200">
+                    <strong>หมายเหตุ:</strong> การคำนวณนี้เป็นการประมาณการเบื้องต้นสำหรับระบบ <strong>On-Grid (ไม่มีแบตเตอรี่)</strong> โดยคิดเฉพาะการใช้ไฟในช่วงกลางวันที่มีแดดเท่านั้น ตัวเลขจริงอาจขึ้นอยู่กับทิศทางหลังคา ความเข้มแสงแต่ละฤดู และพฤติกรรมการเปิดเครื่องใช้ไฟฟ้าพร้อมกัน
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Application State
+        let nextId = 1;
+        let acItems = [];
+        let applianceItems = [];
+
+        const BTU_OPTIONS = [9000, 12000, 15000, 18000, 22000, 24000];
+
+        // ค่าเฉลี่ยกำลังไฟแอร์ (Fix Speed) ตามตารางมาตรฐาน
+        const BTU_AVG_WATTS = {
+            9000: 800,
+            12000: 1050,
+            15000: 1350,
+            18000: 1750,
+            22000: 2050,
+            24000: 2400
+        };
+
+        // Estimate Watts from BTU and Type
+        // ใช้ค่าเฉลี่ยจากตารางมาตรฐาน กฟน./SCGHOME โดยตรง
+        function estimateAcWatts(btu, type) {
+            return BTU_AVG_WATTS[btu] || Math.round(btu / 12 / 10) * 10;
+        }
+
+        // คำนวณค่าไฟฟ้า กฟน. ประเภทที่ 1 บ้านอยู่อาศัย (มีผล ก.ย. 2569)
+        function calculateMEABill(kwh, ftRate) {
+            const units = Math.max(0, kwh);
+            let baseCharge = 0;
+            let serviceFee = 0;
+            let tierName = '';
+
+            if (units <= 150) {
+                // 1.1 อัตราปกติปริมาณการใช้พลังงานไฟฟ้าไม่เกิน 150 หน่วยต่อเดือน
+                serviceFee = 8.19;
+                tierName = 'ประเภท 1.1 (ไม่เกิน 150 หน่วย/เดือน)';
+                let rem = units;
+                const t1 = Math.min(rem, 15); baseCharge += t1 * 2.3488; rem -= t1;
+                const t2 = Math.min(rem, 10); baseCharge += t2 * 2.9882; rem -= t2;
+                const t3 = Math.min(rem, 175); baseCharge += t3 * 3.0000; rem -= t3;
+                const t4 = Math.min(rem, 200); baseCharge += t4 * 4.1584; rem -= t4;
+                if (rem > 0) baseCharge += rem * 4.3583;
+            } else {
+                // 1.2 อัตราปกติปริมาณการใช้พลังงานไฟฟ้าเกินกว่า 150 หน่วยต่อเดือน
+                serviceFee = 24.62;
+                tierName = 'ประเภท 1.2 (เกิน 150 หน่วย/เดือน)';
+                let rem = units;
+                const t1 = Math.min(rem, 200); baseCharge += t1 * 3.0000; rem -= t1;
+                const t2 = Math.min(rem, 200); baseCharge += t2 * 4.1584; rem -= t2;
+                if (rem > 0) baseCharge += rem * 4.3583;
+            }
+
+            const ftCharge = units * ftRate;
+            const subTotal = baseCharge + serviceFee + ftCharge;
+            const vat = subTotal * 0.07;
+            const total = subTotal + vat;
+
+            return { total, tierName };
+        }
+
+        // Initialize Default Data
+        function resetToDefault() {
+            nextId = 1;
+            acItems = [
+                {
+                    id: nextId++,
+                    btu: 12000,
+                    type: 'inverter',
+                    watts: estimateAcWatts(12000, 'inverter'), // 1,050W (ค่าเฉลี่ยตามตาราง)
+                    qty: 1,
+                    hours: 6
+                }
+            ];
+            applianceItems = [
+                {
+                    id: nextId++,
+                    name: 'ตู้เย็น',
+                    watts: 150,
+                    qty: 1,
+                    hours: 7
+                }
+            ];
+
+            document.getElementById('cfg-ft').value = 0.1671;
+            document.getElementById('cfg-sunhours').value = 4.2;
+            document.getElementById('cfg-night-kwh').value = 0;
+
+            renderACList();
+            renderApplianceList();
+            calculate();
+        }
+
+        // Toggle Settings Accordion
+        function toggleSettings() {
+            const body = document.getElementById('settings-body');
+            const chevron = document.getElementById('settings-chevron');
+            body.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        // --- AC Functions ---
+        function addAC() {
+            acItems.push({
+                id: nextId++,
+                btu: 12000,
+                type: 'inverter',
+                watts: estimateAcWatts(12000, 'inverter'),
+                qty: 1,
+                hours: 6
+            });
+            renderACList();
+            calculate();
+        }
+
+        function removeAC(id) {
+            acItems = acItems.filter(item => item.id !== id);
+            renderACList();
+            calculate();
+        }
+
+        function updateACField(id, field, value, autoRecalcWatts = false) {
+            const item = acItems.find(x => x.id === id);
+            if (!item) return;
+
+            if (field === 'btu' || field === 'qty') {
+                item[field] = parseInt(value) || 0;
+            } else if (field === 'watts' || field === 'hours') {
+                item[field] = parseFloat(value) || 0;
+            } else {
+                item[field] = value;
+            }
+
+            if (autoRecalcWatts) {
+                item.watts = estimateAcWatts(item.btu, item.type);
+                const wattInput = document.getElementById(`ac-watts-${id}`);
+                if (wattInput) wattInput.value = item.watts;
+            }
+
+            // Update row subtotal display
+            const subEl = document.getElementById(`ac-sub-${id}`);
+            if (subEl) {
+                const kwh = (item.watts * item.qty * item.hours) / 1000;
+                subEl.textContent = `${(item.watts * item.qty).toLocaleString()} W | ${kwh.toFixed(2)} หน่วย/วัน`;
+            }
+
+            calculate();
+        }
+
+        function renderACList() {
+            const container = document.getElementById('ac-list');
+            const emptyState = document.getElementById('ac-empty');
+            container.innerHTML = '';
+
+            if (acItems.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            acItems.forEach((item, index) => {
+                const kwh = (item.watts * item.qty * item.hours) / 1000;
+                const btuOptionsHtml = BTU_OPTIONS.map(b => 
+                    `<option value="${b}" ${item.btu === b ? 'selected' : ''}>${b.toLocaleString()} BTU</option>`
+                ).join('');
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 rounded-xl p-4 border border-slate-200 relative group transition hover:border-skybrand-300';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-skybrand-700">แอร์ตัวที่ ${index + 1}</span>
+                        <div class="flex items-center gap-3">
+                            <span id="ac-sub-${item.id}" class="text-xs font-medium text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                                ${(item.watts * item.qty).toLocaleString()} W | ${kwh.toFixed(2)} หน่วย/วัน
+                            </span>
+                            <button onclick="removeAC(${item.id})" class="text-slate-400 hover:text-red-500 p-1 rounded-lg hover:bg-red-50 transition" title="ลบรายการ">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <div class="col-span-1">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">ขนาด BTU</label>
+                            <select onchange="updateACField(${item.id}, 'btu', this.value, true)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-skybrand-500 outline-none">
+                                ${btuOptionsHtml}
+                            </select>
+                        </div>
+                        <div class="col-span-1">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">ระบบแอร์</label>
+                            <select onchange="updateACField(${item.id}, 'type', this.value, true)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-skybrand-500 outline-none">
+                                <option value="inverter" ${item.type === 'inverter' ? 'selected' : ''}>Inverter</option>
+                                <option value="fix" ${item.type === 'fix' ? 'selected' : ''}>Fix Speed</option>
+                            </select>
+                        </div>
+                        <div class="col-span-1">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">กำลังไฟ (W/เครื่อง)</label>
+                            <input type="number" id="ac-watts-${item.id}" value="${item.watts}" min="0" step="10" oninput="updateACField(${item.id}, 'watts', this.value, false)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-skybrand-500 outline-none">
+                        </div>
+                        <div class="col-span-1">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">จำนวน (เครื่อง)</label>
+                            <input type="number" value="${item.qty}" min="1" max="20" oninput="updateACField(${item.id}, 'qty', this.value, false)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-skybrand-500 outline-none">
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">เปิดกลางวัน (ชม.)</label>
+                            <input type="number" value="${item.hours}" min="0" max="12" step="0.5" oninput="updateACField(${item.id}, 'hours', this.value, false)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-skybrand-500 outline-none">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- Other Appliances Functions ---
+        function quickAdd(name, watts, hours) {
+            applianceItems.push({
+                id: nextId++,
+                name: name,
+                watts: watts,
+                qty: 1,
+                hours: hours
+            });
+            renderApplianceList();
+            calculate();
+        }
+
+        function addCustomAppliance() {
+            applianceItems.push({
+                id: nextId++,
+                name: 'เครื่องใช้ไฟฟ้า',
+                watts: 100,
+                qty: 1,
+                hours: 2
+            });
+            renderApplianceList();
+            calculate();
+        }
+
+        function removeAppliance(id) {
+            applianceItems = applianceItems.filter(item => item.id !== id);
+            renderApplianceList();
+            calculate();
+        }
+
+        function updateApplianceField(id, field, value) {
+            const item = applianceItems.find(x => x.id === id);
+            if (!item) return;
+
+            if (field === 'qty') {
+                item[field] = parseInt(value) || 0;
+            } else if (field === 'watts' || field === 'hours') {
+                item[field] = parseFloat(value) || 0;
+            } else {
+                item[field] = value;
+            }
+
+            const subEl = document.getElementById(`app-sub-${id}`);
+            if (subEl) {
+                const kwh = (item.watts * item.qty * item.hours) / 1000;
+                subEl.textContent = `${kwh.toFixed(2)} หน่วย/วัน`;
+            }
+
+            calculate();
+        }
+
+        function renderApplianceList() {
+            const container = document.getElementById('appliance-list');
+            const emptyState = document.getElementById('appliance-empty');
+            container.innerHTML = '';
+
+            if (applianceItems.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            applianceItems.forEach(item => {
+                const kwh = (item.watts * item.qty * item.hours) / 1000;
+                const row = document.createElement('div');
+                row.className = 'bg-slate-50 rounded-xl p-3 border border-slate-200 transition hover:border-solar-300';
+                row.innerHTML = `
+                    <div class="grid grid-cols-12 gap-2.5 items-end">
+                        <div class="col-span-10 sm:col-span-4">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">ชื่ออุปกรณ์</label>
+                            <input type="text" value="${item.name}" oninput="updateApplianceField(${item.id}, 'name', this.value)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-solar-500 outline-none">
+                        </div>
+                        <div class="col-span-2 sm:hidden flex justify-end pb-1">
+                            <button onclick="removeAppliance(${item.id})" class="text-slate-400 hover:text-red-500 p-1 rounded-lg hover:bg-red-50 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="col-span-4 sm:col-span-2">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">กำลังไฟ (W)</label>
+                            <input type="number" value="${item.watts}" min="0" step="10" oninput="updateApplianceField(${item.id}, 'watts', this.value)" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-solar-500 outline-none">
+                        </div>
+                        <div class="col-span-4 sm:col-span-2">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">จำนวน</label>
+                            <input type="number" value="${item.qty}" min="1" oninput="updateApplianceField(${item.id}, 'qty', this.value)" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-solar-500 outline-none">
+                        </div>
+                        <div class="col-span-4 sm:col-span-2">
+                            <label class="block text-[11px] font-medium text-slate-500 mb-1">เปิด (ชม./วัน)</label>
+                            <input type="number" value="${item.hours}" min="0" max="12" step="0.05" oninput="updateApplianceField(${item.id}, 'hours', this.value)" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-solar-500 outline-none">
+                        </div>
+                        <div class="col-span-12 sm:col-span-2 flex items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0 sm:pb-1.5">
+                            <span id="app-sub-${item.id}" class="text-[11px] font-medium text-amber-700 bg-solar-50 px-2 py-0.5 rounded-md border border-solar-100 whitespace-nowrap">${kwh.toFixed(2)} หน่วย/วัน</span>
+                            <button onclick="removeAppliance(${item.id})" class="hidden sm:block text-slate-400 hover:text-red-500 p-1 rounded-lg hover:bg-red-50 transition" title="ลบรายการ">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // --- Core Calculation Engine ---
+        function calculate() {
+            const ftRate = parseFloat(document.getElementById('cfg-ft').value) || 0;
+            const sunHours = parseFloat(document.getElementById('cfg-sunhours').value) || 4.2;
+            const nightKwhMonth = parseFloat(document.getElementById('cfg-night-kwh').value) || 0;
+
+            let peakWatts = 0;
+            let totalKwhDay = 0;
+            let hasWaterHeater = false;
+            let maxWaterHeaterWatts = 0;
+            const breakdownRows = [];
+
+            // Sum ACs
+            acItems.forEach((item, idx) => {
+                const w = item.watts * item.qty;
+                const kwh = (w * item.hours) / 1000;
+                peakWatts += w;
+                totalKwhDay += kwh;
+                breakdownRows.push({
+                    label: `แอร์ตัวที่ ${idx + 1} (${item.btu.toLocaleString()} BTU)`,
+                    detail: `${item.watts.toLocaleString()}W × ${item.qty} เครื่อง × ${item.hours} ชม.`,
+                    watts: w,
+                    kwh: kwh,
+                    type: 'ac'
+                });
+            });
+
+            // Sum Appliances
+            applianceItems.forEach(item => {
+                const w = item.watts * item.qty;
+                const kwh = (w * item.hours) / 1000;
+                peakWatts += w;
+                totalKwhDay += kwh;
+                breakdownRows.push({
+                    label: item.name || 'เครื่องใช้ไฟฟ้า',
+                    detail: `${item.watts.toLocaleString()}W × ${item.qty} เครื่อง × ${item.hours} ชม.`,
+                    watts: w,
+                    kwh: kwh,
+                    type: 'app'
+                });
+                if (item.name.includes('น้ำอุ่น') && item.watts >= 3500) {
+                    hasWaterHeater = true;
+                    if (item.watts > maxWaterHeaterWatts) maxWaterHeaterWatts = item.watts;
+                }
+            });
+
+            // Render Detailed Breakdown
+            const breakdownList = document.getElementById('breakdown-list');
+            document.getElementById('breakdown-count').textContent = `${breakdownRows.length} รายการ`;
+            if (breakdownRows.length === 0) {
+                breakdownList.innerHTML = `<div class="px-4 py-3 text-center text-slate-400">ยังไม่มีรายการเครื่องใช้ไฟฟ้า</div>`;
+            } else {
+                breakdownList.innerHTML = breakdownRows.map(r => `
+                    <div class="px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50/70">
+                        <div class="min-w-0">
+                            <div class="font-medium text-slate-700 truncate flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full shrink-0 ${r.type === 'ac' ? 'bg-skybrand-500' : 'bg-solar-500'}"></span>
+                                ${r.label}
+                            </div>
+                            <div class="text-[11px] text-slate-400 pl-3">${r.detail}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="font-semibold text-slate-700">${Math.round(r.watts).toLocaleString()} W</div>
+                            <div class="text-[11px] font-medium text-amber-600">${r.kwh.toFixed(2)} หน่วย/วัน</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('breakdown-total-w').textContent = `${Math.round(peakWatts).toLocaleString()} W`;
+            document.getElementById('breakdown-total-kwh').textContent = `${totalKwhDay.toFixed(2)} kWh/วัน`;
+
+            // Show/Hide Water Heater Peak Load Warning
+            const peakWarning = document.getElementById('peak-warning');
+            const peakWarningText = document.getElementById('peak-warning-text');
+            if (hasWaterHeater) {
+                peakWarning.classList.remove('hidden');
+                peakWarningText.innerHTML = `<strong>ข้อควรระวังโหลดเครื่องทำน้ำอุ่น (${maxWaterHeaterWatts.toLocaleString()}W):</strong> แม้จะใช้งานสั้นๆ แต่กำลังไฟสูงอาจดึงไฟ <strong>Peak Load เกินกำลังอินเวอร์เตอร์ 3kW หรือ 5kW</strong> ชั่วขณะเวลาเปิดใช้งาน (ส่วนที่เกินระบบจะดึงไฟจากการไฟฟ้ามาเสริมอัตโนมัติ)`;
+            } else {
+                peakWarning.classList.add('hidden');
+            }
+
+            const peakKw = peakWatts / 1000;
+            const totalKwhMonth = totalKwhDay * 30;
+            const grandTotalMonth = totalKwhMonth + nightKwhMonth;
+
+            // Update Primary Stats
+            document.getElementById('stat-peak-w').textContent = Math.round(peakWatts).toLocaleString();
+            document.getElementById('stat-peak-kw').textContent = `${peakKw.toFixed(2)} kW`;
+            document.getElementById('stat-kwh-day').textContent = totalKwhDay.toFixed(1);
+            document.getElementById('stat-kwh-month').textContent = `~${Math.round(totalKwhMonth).toLocaleString()} หน่วย/เดือน`;
+
+            // Update Peak Bar (Scale: 0 to 6 kW)
+            const barPct = Math.min(100, (peakKw / 6) * 100);
+            const peakBar = document.getElementById('peak-progress-bar');
+            peakBar.style.width = `${barPct}%`;
+            document.getElementById('bar-label-peak').textContent = `${peakKw.toFixed(2)} kW`;
+            
+            if (peakKw > 5) {
+                peakBar.className = 'progress-bar-fill h-full rounded-full bg-rose-500';
+            } else if (peakKw > 3) {
+                peakBar.className = 'progress-bar-fill h-full rounded-full bg-solar-500';
+            } else {
+                peakBar.className = 'progress-bar-fill h-full rounded-full bg-skybrand-500';
+            }
+
+            // MEA Baseline Bill (No Solar)
+            const baseBill = calculateMEABill(grandTotalMonth, ftRate);
+            document.getElementById('baseline-tier-label').textContent = `${baseBill.tierName} รวม Ft (${ftRate}) + VAT 7%`;
+            document.getElementById('res-base-bill').textContent = Math.round(baseBill.total).toLocaleString();
+            document.getElementById('res-base-units').textContent = nightKwhMonth > 0
+                ? `กลางวัน ${Math.round(totalKwhMonth)} + กลางคืน ${Math.round(nightKwhMonth)} = ${Math.round(grandTotalMonth)} หน่วย/เดือน`
+                : `รวม ${Math.round(grandTotalMonth).toLocaleString()} หน่วย/เดือน`;
+
+            // 3kW & 5kW System Calculations (compared against MEA progressive tariff)
+            const gen3k = 3 * sunHours;
+            const used3k = Math.min(totalKwhDay, gen3k);
+            const eff3k = gen3k > 0 ? (used3k / gen3k) * 100 : 0;
+            const remUnits3k = Math.max(0, grandTotalMonth - (used3k * 30));
+            const bill3kObj = calculateMEABill(remUnits3k, ftRate);
+            const bill3k = bill3kObj.total;
+            const saveMonth3k = Math.max(0, baseBill.total - bill3k);
+            const saveDay3k = saveMonth3k / 30;
+            const saveYear3k = saveMonth3k * 12;
+
+            const gen5k = 5 * sunHours;
+            const used5k = Math.min(totalKwhDay, gen5k);
+            const eff5k = gen5k > 0 ? (used5k / gen5k) * 100 : 0;
+            const remUnits5k = Math.max(0, grandTotalMonth - (used5k * 30));
+            const bill5kObj = calculateMEABill(remUnits5k, ftRate);
+            const bill5k = bill5kObj.total;
+            const saveMonth5k = Math.max(0, baseBill.total - bill5k);
+            const saveDay5k = saveMonth5k / 30;
+            const saveYear5k = saveMonth5k * 12;
+
+            // Update 3kW Card
+            document.getElementById('res-3k-gen').textContent = `${gen3k.toFixed(1)} kWh`;
+            document.getElementById('res-3k-used').textContent = `${used3k.toFixed(1)} kWh`;
+            document.getElementById('res-3k-eff').textContent = `${Math.round(eff3k)}%`;
+            document.getElementById('bar-3k-eff').style.width = `${eff3k}%`;
+            document.getElementById('res-3k-newbill').textContent = `${Math.round(bill3k).toLocaleString()} บ./ด.`;
+            const note3k = document.getElementById('res-3k-note');
+            if (remUnits3k <= 0.01) {
+                note3k.textContent = '(เฉพาะค่าบริการรายเดือน กฟน. 8.19 บ. + VAT 7%)';
+                note3k.classList.remove('hidden');
+            } else {
+                note3k.classList.add('hidden');
+            }
+            document.getElementById('res-3k-saveday').textContent = `${saveDay3k.toFixed(1)} บ.`;
+            document.getElementById('res-3k-savemonth').textContent = `${Math.round(saveMonth3k).toLocaleString()} บ.`;
+            document.getElementById('res-3k-saveyear').textContent = `${Math.round(saveYear3k).toLocaleString()} บ.`;
+
+            // Update 5kW Card
+            document.getElementById('res-5k-gen').textContent = `${gen5k.toFixed(1)} kWh`;
+            document.getElementById('res-5k-used').textContent = `${used5k.toFixed(1)} kWh`;
+            document.getElementById('res-5k-eff').textContent = `${Math.round(eff5k)}%`;
+            document.getElementById('bar-5k-eff').style.width = `${eff5k}%`;
+            document.getElementById('res-5k-newbill').textContent = `${Math.round(bill5k).toLocaleString()} บ./ด.`;
+            const note5k = document.getElementById('res-5k-note');
+            if (remUnits5k <= 0.01) {
+                note5k.textContent = '(เฉพาะค่าบริการรายเดือน กฟน. 8.19 บ. + VAT 7%)';
+                note5k.classList.remove('hidden');
+            } else {
+                note5k.classList.add('hidden');
+            }
+            document.getElementById('res-5k-saveday').textContent = `${saveDay5k.toFixed(1)} บ.`;
+            document.getElementById('res-5k-savemonth').textContent = `${Math.round(saveMonth5k).toLocaleString()} บ.`;
+            document.getElementById('res-5k-saveyear').textContent = `${Math.round(saveYear5k).toLocaleString()} บ.`;
+
+            // Update Recommendation Badge & Highlight Cards
+            const recBadge = document.getElementById('rec-badge');
+            const recIcon = document.getElementById('rec-icon');
+            const recTitle = document.getElementById('rec-title');
+            const recDesc = document.getElementById('rec-desc');
+
+            const card3k = document.getElementById('card-3k');
+            const card5k = document.getElementById('card-5k');
+            const tag3k = document.getElementById('tag-3k');
+            const tag5k = document.getElementById('tag-5k');
+
+            // Reset Highlights
+            card3k.className = 'bg-white rounded-2xl shadow-sm border-2 border-slate-200 p-4 transition-all duration-300 flex flex-col';
+            card5k.className = 'bg-white rounded-2xl shadow-sm border-2 border-slate-200 p-4 transition-all duration-300 flex flex-col';
+            tag3k.classList.add('hidden');
+            tag5k.classList.add('hidden');
+
+            if (totalKwhDay < 5 || peakKw < 0.8) {
+                // Not worth it yet
+                recBadge.className = 'rounded-2xl p-4 mb-5 border flex items-start gap-3 bg-slate-100 border-slate-300 text-slate-700';
+                recIcon.className = 'p-2 rounded-xl shrink-0 bg-slate-200 text-slate-600';
+                recIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
+                recTitle.textContent = 'ยังไม่คุ้มที่จะติด';
+                recDesc.textContent = 'การใช้ไฟช่วงกลางวันยังน้อยเกินไป (ต่ำกว่า 5 หน่วย/วัน) จะทำให้คืนทุนนานมากครับ';
+            } else if (totalKwhDay <= gen3k * 1.15 && peakKw <= 3.3) {
+                // Recommend 3kW
+                recBadge.className = 'rounded-2xl p-4 mb-5 border flex items-start gap-3 bg-skybrand-50 border-skybrand-300 text-skybrand-900';
+                recIcon.className = 'p-2 rounded-xl shrink-0 bg-skybrand-500 text-white';
+                recIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+                recTitle.textContent = 'เหมาะกับขนาด 3kW';
+                recDesc.textContent = 'กำลังไฟและหน่วยไฟกลางวันพอดีกับระบบ 3kW ใช้ไฟได้คุ้มค่าที่สุดและคืนทุนไวกว่า';
+
+                card3k.className = 'bg-white rounded-2xl shadow-md border-2 border-skybrand-500 ring-4 ring-skybrand-500/10 p-4 transition-all duration-300 flex flex-col';
+                tag3k.classList.remove('hidden');
+            } else if (totalKwhDay <= gen5k * 1.25 && peakKw <= 5.5) {
+                // Recommend 5kW
+                recBadge.className = 'rounded-2xl p-4 mb-5 border flex items-start gap-3 bg-solar-50 border-solar-300 text-amber-950';
+                recIcon.className = 'p-2 rounded-xl shrink-0 bg-solar-500 text-white';
+                recIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`;
+                recTitle.textContent = 'เหมาะกับขนาด 5kW';
+                recDesc.textContent = 'บ้านคุณใช้ไฟกลางวันค่อนข้างสูง ระบบ 5kW จะช่วยลดค่าไฟได้ครอบคลุมกว่า 3kW อย่างชัดเจน';
+
+                card5k.className = 'bg-white rounded-2xl shadow-md border-2 border-solar-500 ring-4 ring-solar-500/10 p-4 transition-all duration-300 flex flex-col';
+                tag5k.classList.remove('hidden');
+            } else {
+                // > 5kW or Hybrid
+                recBadge.className = 'rounded-2xl p-4 mb-5 border flex items-start gap-3 bg-rose-50 border-rose-300 text-rose-900';
+                recIcon.className = 'p-2 rounded-xl shrink-0 bg-rose-500 text-white';
+                recIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" /></svg>`;
+                recTitle.textContent = 'ควรพิจารณา 5kW ขึ้นไป หรือระบบ Hybrid';
+                recDesc.textContent = 'การใช้ไฟช่วงกลางวันเกินกำลังของระบบ 5kW แล้ว อาจพิจารณาขยายขนาดหรือติดมิเตอร์ 3 เฟส';
+
+                card5k.className = 'bg-white rounded-2xl shadow-md border-2 border-rose-400 p-4 transition-all duration-300 flex flex-col';
+                tag5k.textContent = 'ขั้นต่ำ';
+                tag5k.classList.remove('hidden');
+            }
+        }
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', resetToDefault);
+    </script>
+</body>
+</html>
